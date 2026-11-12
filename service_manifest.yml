@@ -20,8 +20,12 @@ is_external: false
 privileged: false
 
 config:
-  # Hard ceiling regardless of max_uris; protects against a generated script with thousands of URLs.
+  # Hard ceiling regardless of max_uris (0 to 1000); protects against a generated script with thousands of URLs.
   max_uris_limit: 200
+  # CIDR networks whose URLs are listed but never emitted to URLDownloader or tagged (e.g. 192.0.2.0/24).
+  excluded_networks: []
+  # Domains whose URLs, and those of their subdomains, are listed but never emitted or tagged.
+  excluded_domains: []
 
 submission_params:
   # Emit each discovered HTTP(S) URL as a uri/ file for URLDownloader to fetch.
@@ -47,7 +51,7 @@ heuristics:
       The script invokes a file-download utility (wget, curl, tftp, ftpget, busybox, certutil,
       Invoke-WebRequest, urllib). The referenced URLs are emitted as uri/ files.
     filetype: ".*"
-    score: 100
+    score: 0
     attack_id:
       - T1105
 
@@ -55,20 +59,23 @@ heuristics:
     name: Multi-stage dropper
     description: >-
       Three or more distinct download URLs in one directory of one host, from a bare IP address
-      or with mostly extensionless file names. Typical of IoT botnet loaders that fetch one payload
-      per CPU architecture.
+      or with architecture or hex-token payload names. Typical of IoT botnet loaders that fetch
+      one payload per CPU architecture.
     filetype: ".*"
     score: 300
+    max_score: 300
     attack_id:
       - T1105
 
   - heur_id: 3
     name: Download, execute and self-delete chain
     description: >-
-      The script downloads a file, makes it executable (chmod), runs it, then removes it.
-      Typical of Mirai and Gafgyt loaders.
+      A file fetched with wget, curl, tftp or ftpget is made executable (chmod), executed and
+      removed (rm), all three by the name of the downloaded file. Typical of Mirai and Gafgyt
+      loaders.
     filetype: ".*"
-    score: 500
+    score: 400
+    max_score: 600
     attack_id:
       - T1105
       - T1059.004
@@ -85,7 +92,7 @@ heuristics:
       A download URL uses an IP address as its host. Common for throwaway staging
       infrastructure.
     filetype: ".*"
-    score: 100
+    score: 0
     attack_id:
       - T1105
 
@@ -96,9 +103,24 @@ heuristics:
       base64 script piped into a shell.
     filetype: ".*"
     score: 300
+    max_score: 300
     attack_id:
       - T1027
       - T1105
+
+  - heur_id: 6
+    name: Downloaded content executed directly
+    description: >-
+      A download command writes to stdout and an interpreter runs the output: piped to a shell
+      or script interpreter (curl ... | sh, wget -O- ... | bash) or substituted into one
+      (bash -c "$(curl ...)", bash <(curl ...), eval "$(curl ...)"). Not raised for commands in
+      comments or quoted strings.
+    filetype: ".*"
+    score: 100
+    max_score: 100
+    attack_id:
+      - T1105
+      - T1059.004
 
 docker_config:
   image: ghcr.io/boredchilada/al4-dropperurls:$SERVICE_TAG

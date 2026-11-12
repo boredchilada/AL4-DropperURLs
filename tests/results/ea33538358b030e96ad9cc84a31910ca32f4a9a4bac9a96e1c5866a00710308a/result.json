@@ -1,7 +1,7 @@
 {
   "extra": {
     "drop_file": false,
-    "score": 1100,
+    "score": 900,
     "sections": [
       {
         "auto_collapse": false,
@@ -60,7 +60,7 @@
           ],
           "frequency": 1,
           "heur_id": 1,
-          "score": 100,
+          "score": 0,
           "score_map": {},
           "signatures": {}
         },
@@ -115,7 +115,7 @@
       },
       {
         "auto_collapse": false,
-        "body": "Script downloads a payload, marks it executable, runs it, then removes it.",
+        "body": "A downloaded file is made executable (chmod), executed and removed.",
         "body_config": {},
         "body_format": "TEXT",
         "classification": "TLP:C",
@@ -162,7 +162,7 @@
           ],
           "frequency": 1,
           "heur_id": 4,
-          "score": 100,
+          "score": 0,
           "score_map": {},
           "signatures": {}
         },

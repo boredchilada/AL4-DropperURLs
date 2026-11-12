@@ -1,0 +1,181 @@
+{
+  "extra": {
+    "drop_file": false,
+    "score": 100,
+    "sections": [
+      {
+        "auto_collapse": false,
+        "body": [
+          {
+            "Command": "curl",
+            "How found": "literal",
+            "Status": "not emitted: local address",
+            "URL": "http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+          },
+          {
+            "Command": "curl",
+            "How found": "literal",
+            "Status": "emitted for download",
+            "URL": "http://198.51.100.4/i.sh"
+          }
+        ],
+        "body_config": {
+          "column_order": [
+            "URL",
+            "Command",
+            "How found",
+            "Status"
+          ]
+        },
+        "body_format": "TABLE",
+        "classification": "TLP:C",
+        "depth": 0,
+        "heuristic": {
+          "attack_ids": [
+            "T1105"
+          ],
+          "frequency": 1,
+          "heur_id": 1,
+          "score": 0,
+          "score_map": {},
+          "signatures": {}
+        },
+        "promote_to": null,
+        "tags": {
+          "file": {
+            "behavior": [
+              "Downloader: curl"
+            ]
+          },
+          "network": {
+            "static": {
+              "ip": [
+                "198.51.100.4"
+              ],
+              "uri": [
+                "http://198.51.100.4/i.sh"
+              ]
+            }
+          }
+        },
+        "title_text": "Download commands (2 URL(s))",
+        "zeroize_on_tag_safe": false
+      },
+      {
+        "auto_collapse": false,
+        "body": "1 download command(s) pass their output to an interpreter (piped to a shell or script interpreter, or substituted into one).",
+        "body_config": {},
+        "body_format": "TEXT",
+        "classification": "TLP:C",
+        "depth": 1,
+        "heuristic": {
+          "attack_ids": [
+            "T1105",
+            "T1059.004"
+          ],
+          "frequency": 1,
+          "heur_id": 6,
+          "score": 100,
+          "score_map": {},
+          "signatures": {}
+        },
+        "promote_to": null,
+        "tags": {
+          "file": {
+            "behavior": [
+              "Download piped to interpreter"
+            ]
+          }
+        },
+        "title_text": "Downloaded content executed directly",
+        "zeroize_on_tag_safe": false
+      },
+      {
+        "auto_collapse": false,
+        "body": "Download host(s) without a DNS name: 198.51.100.4",
+        "body_config": {},
+        "body_format": "TEXT",
+        "classification": "TLP:C",
+        "depth": 1,
+        "heuristic": {
+          "attack_ids": [
+            "T1105"
+          ],
+          "frequency": 1,
+          "heur_id": 4,
+          "score": 0,
+          "score_map": {},
+          "signatures": {}
+        },
+        "promote_to": null,
+        "tags": {},
+        "title_text": "Payload fetched from bare IP address",
+        "zeroize_on_tag_safe": false
+      }
+    ]
+  },
+  "files": {
+    "extracted": [
+      {
+        "name": "http://198.51.100.4/i.sh",
+        "sha256": "7a1d888c7f5d0298f69884298046dc88c3c7721b857f678331ccf73ec7b395b9"
+      }
+    ],
+    "supplementary": []
+  },
+  "results": {
+    "heuristics": [
+      {
+        "attack_ids": [
+          "T1105"
+        ],
+        "heur_id": 1,
+        "signatures": []
+      },
+      {
+        "attack_ids": [
+          "T1105"
+        ],
+        "heur_id": 4,
+        "signatures": []
+      },
+      {
+        "attack_ids": [
+          "T1105",
+          "T1059.004"
+        ],
+        "heur_id": 6,
+        "signatures": []
+      }
+    ],
+    "tags": {
+      "file.behavior": [
+        {
+          "heur_id": 6,
+          "signatures": [],
+          "value": "Download piped to interpreter"
+        },
+        {
+          "heur_id": 1,
+          "signatures": [],
+          "value": "Downloader: curl"
+        }
+      ],
+      "network.static.ip": [
+        {
+          "heur_id": 1,
+          "signatures": [],
+          "value": "198.51.100.4"
+        }
+      ],
+      "network.static.uri": [
+        {
+          "heur_id": 1,
+          "signatures": [],
+          "value": "http://198.51.100.4/i.sh"
+        }
+      ]
+    },
+    "temp_submission_data": {}
+  }
+}

@@ -1,7 +1,7 @@
 {
   "extra": {
     "drop_file": false,
-    "score": 800,
+    "score": 1200,
     "sections": [
       {
         "auto_collapse": false,
@@ -54,7 +54,7 @@
           ],
           "frequency": 1,
           "heur_id": 1,
-          "score": 100,
+          "score": 0,
           "score_map": {},
           "signatures": {}
         },
@@ -111,6 +111,42 @@
       },
       {
         "auto_collapse": false,
+        "body": "A downloaded file is made executable (chmod), executed and removed.",
+        "body_config": {},
+        "body_format": "TEXT",
+        "classification": "TLP:C",
+        "depth": 1,
+        "heuristic": {
+          "attack_ids": [
+            "T1105",
+            "T1059.004",
+            "T1222.002",
+            "T1070.004"
+          ],
+          "frequency": 1,
+          "heur_id": 3,
+          "score": 600,
+          "score_map": {},
+          "signatures": {
+            "chmod_777": 1,
+            "exec_downloaded": 1,
+            "self_delete": 1
+          }
+        },
+        "promote_to": null,
+        "tags": {
+          "file": {
+            "behavior": [
+              "Download and execute",
+              "Self-delete"
+            ]
+          }
+        },
+        "title_text": "Download, execute and self-delete chain",
+        "zeroize_on_tag_safe": false
+      },
+      {
+        "auto_collapse": false,
         "body": "Download host(s) without a DNS name: 198.51.100.70, 198.51.100.71, 198.51.100.90",
         "body_config": {},
         "body_format": "TEXT",
@@ -122,7 +158,7 @@
           ],
           "frequency": 1,
           "heur_id": 4,
-          "score": 100,
+          "score": 0,
           "score_map": {},
           "signatures": {}
         },
@@ -205,6 +241,20 @@
       },
       {
         "attack_ids": [
+          "T1105",
+          "T1059.004",
+          "T1222.002",
+          "T1070.004"
+        ],
+        "heur_id": 3,
+        "signatures": [
+          "chmod_777",
+          "exec_downloaded",
+          "self_delete"
+        ]
+      },
+      {
+        "attack_ids": [
           "T1105"
         ],
         "heur_id": 4,
@@ -221,6 +271,15 @@
     ],
     "tags": {
       "file.behavior": [
+        {
+          "heur_id": 3,
+          "signatures": [
+            "chmod_777",
+            "exec_downloaded",
+            "self_delete"
+          ],
+          "value": "Download and execute"
+        },
         {
           "heur_id": 1,
           "signatures": [],
@@ -240,6 +299,15 @@
           "heur_id": 5,
           "signatures": [],
           "value": "Encoded download URL"
+        },
+        {
+          "heur_id": 3,
+          "signatures": [
+            "chmod_777",
+            "exec_downloaded",
+            "self_delete"
+          ],
+          "value": "Self-delete"
         }
       ],
       "network.static.ip": [

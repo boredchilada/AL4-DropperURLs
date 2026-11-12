@@ -1,7 +1,7 @@
 {
   "extra": {
     "drop_file": false,
-    "score": 200,
+    "score": 0,
     "sections": [
       {
         "auto_collapse": false,
@@ -48,7 +48,7 @@
           ],
           "frequency": 1,
           "heur_id": 1,
-          "score": 100,
+          "score": 0,
           "score_map": {},
           "signatures": {}
         },
@@ -97,7 +97,7 @@
           ],
           "frequency": 1,
           "heur_id": 4,
-          "score": 100,
+          "score": 0,
           "score_map": {},
           "signatures": {}
         },
